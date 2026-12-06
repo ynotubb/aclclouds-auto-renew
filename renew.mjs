@@ -147,7 +147,7 @@ function formatTgMessage({ failed, results = [], errorMsg = '' }) {
   const now = Date.now();
   const hasRenewed = results.some((r) => r.ok && !r.skip);
 
-  let status = '⏭️ 本轮无需续期';
+  let status = '⏭️ 未到续期窗口';
   if (failed) status = '❌ 续期失败';
   else if (hasRenewed) status = '✅ 续期成功';
 
@@ -399,6 +399,15 @@ function classifyRenew(r) {
       captcha: false,
       expiresAt: null,
       text: `未到续期窗口 剩余 ${r.data.days_remaining ?? r.data.hours_remaining ?? '?'} 天/小时`,
+    };
+  }
+  if (r.status === 422 && /renew_too_early/.test(JSON.stringify(r.data))) {
+    return {
+      ok: true,
+      skip: true,
+      captcha: false,
+      expiresAt: null,
+      text: '未到续期窗口（renew_too_early）',
     };
   }
   const blob = JSON.stringify(r.data);

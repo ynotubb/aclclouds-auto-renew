@@ -76,7 +76,7 @@ const skipMsg = formatTgMessage({
   failed: false,
   results: [{ ...SRV, ok: true, skip: true, reason: '未到续期窗口' }],
 });
-assert(skipMsg.includes('📊 状态: ⏭️ 本轮无需续期'), 'skip status line');
+assert(skipMsg.includes('📊 状态: ⏭️ 未到续期窗口'), 'skip status line');
 assert(/🕒 执行时间: \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} \(UTC\+8\)/.test(skipMsg), 'exec time format');
 assert(skipMsg.includes('📦 <b>Mon VPS 8817 · Free</b>'), 'service + plan header');
 assert(skipMsg.includes('🧠 规格: 315MB / 0.5 cores / 715MB 磁盘'), 'spec line');
