@@ -15,6 +15,11 @@ ACLClouds Free Bot 托管自动续期：登录（过 cap.js PoW 验证码）→ 
 | `TG_CHAT_ID` | Telegram chat id |
 | `CAP_POW_WORKERS` | 可选，PoW 并发 worker 数，默认按核数（上限 4） |
 
+**配置位置**：
+
+- **GitHub Actions**：仓库 **Settings → Secrets and variables → Actions**。Secrets 里填 `ACL_USERNAME`、`ACL_PASSWORD`、`ACL_SERVER_ID`、`TG_BOT_TOKEN`、`TG_CHAT_ID`；`CAP_POW_WORKERS` 填在 Variables（可选）。workflow 通过 `secrets.*` / `vars.*` 引用。
+- **VPS 本地跑**：项目根目录 `cp .env.example .env`，在 `.env` 里填上述变量，`node with-env.cjs` 自动加载。
+
 ## 运行
 
 ```bash
