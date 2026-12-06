@@ -2,6 +2,8 @@
 
 ACLClouds Free Bot 托管自动续期：登录（过 cap.js PoW 验证码）→ 发现托管服务 → 调续期 API → Telegram 通知。GitHub Actions 每天跑一次。
 
+> 部分代码参考：[github.com/bigxbossm/aclclouds-auto-renew](https://github.com/bigxbossm/aclclouds-auto-renew)
+
 ## 环境变量
 
 | 名 | 用途 |
