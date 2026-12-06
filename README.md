@@ -11,9 +11,7 @@ ACLClouds Free Bot 托管自动续期：登录（过 cap.js PoW 验证码）→ 
 | `ACL_SERVER_ID` | 可选，已知服务 uuid（`<SERVER_ID>`）；留空则自动发现 |
 | `TG_BOT_TOKEN` | Telegram bot token |
 | `TG_CHAT_ID` | Telegram chat id |
-| `ACL_BASE_URL` | 可选，默认 `https://aclclouds.com` |
 | `CAP_POW_WORKERS` | 可选，PoW 并发 worker 数，默认按核数（上限 4） |
-| `DRY_RUN` | 可选，`1` = 只登录发现，不提交续期 |
 
 ## 运行
 
